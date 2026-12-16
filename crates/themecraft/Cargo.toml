@@ -1,0 +1,49 @@
+[package]
+name = "craft-themecraft"
+description = "ThemeCraft, the Craft suite's theme editor: the themes on this PC, the app templates a theme is designed on, and the popup that changes the part you click."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+autotests = false
+default-run = "themecraft"
+
+[lib]
+# Every test lives in the `it` integration binary, so `cargo test` builds the library once.
+test = false
+
+[[bin]]
+name = "themecraft"
+path = "src/main.rs"
+test = false
+
+[[test]]
+name = "it"
+path = "tests/it/main.rs"
+
+[dependencies]
+chrono = { workspace = true, features = ["clock"] }
+craft-behavior = { workspace = true }
+craft-dialogs = { workspace = true }
+craft-host = { workspace = true }
+craft-i18n = { workspace = true }
+craft-settings = { workspace = true }
+craft-theme = { workspace = true }
+craft-theme-editor = { workspace = true }
+craft-theme-store = { workspace = true }
+craft-tracked = { workspace = true }
+craft-ui-contract = { workspace = true }
+# The window: the launcher's own set of eframe features.
+eframe = { version = "0.37", default-features = false, features = ["default_fonts", "wgpu", "accesskit", "wayland", "x11", "persistence"] }
+egui = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true }
+web-time = "1.1"
+
+[dev-dependencies]
+egui_kittest = { version = "0.37", default-features = false }
+
+[lints]
+workspace = true
