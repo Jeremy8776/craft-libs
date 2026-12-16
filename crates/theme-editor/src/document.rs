@@ -319,6 +319,14 @@ const CONFLICT_ANSWERS: [ConflictAnswer; 4] = [
 const COMPANION_CONFLICT_ANSWERS: [ConflictAnswer; 2] =
     [(Some(ConflictChoice::Overwrite), "Overwrite", DialogRole::Destructive), (None, "Cancel", DialogRole::Cancel)];
 
+impl ConflictDialog {
+    /// The companion whose file changed; `None` when the theme's own file did. A host that asks in its own words needs
+    /// it, because a companion has no Reload.
+    pub fn companion(&self) -> Option<Companion> {
+        self.companion
+    }
+}
+
 impl StackDialog for ConflictDialog {
     type Result = ConflictChoice;
 
