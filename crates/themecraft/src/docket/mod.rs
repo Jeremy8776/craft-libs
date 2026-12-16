@@ -10,6 +10,7 @@ mod tokens;
 mod widgets;
 
 pub use chrome::{BAR_HEIGHT, title_bar_drag, window_buttons, window_edges};
+pub(crate) use fields::hold_arrows;
 pub use fields::{Slider, color_well, hex_field, parse_hex, search_field, text_field, title_field};
 pub use fonts::{bold, install as install_fonts, medium, regular, semibold};
 pub use icons::{FULL, THEMECRAFT, app_texture, appearance, paint as paint_icon, paint_app};

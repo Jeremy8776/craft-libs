@@ -6,5 +6,8 @@
 //! suite's (`craft-theme`, `craft-theme-editor`, `craft-theme-store`); this crate is the window over them. The window
 //! draws its own widgets ([`docket`]), so a theme never changes ThemeCraft itself.
 
+pub mod app;
 pub mod docket;
 pub mod model;
+mod pages;
+pub mod templates;

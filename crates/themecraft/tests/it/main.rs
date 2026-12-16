@@ -4,3 +4,5 @@
 mod choices;
 mod docket;
 mod studio;
+mod templates;
+mod window;
